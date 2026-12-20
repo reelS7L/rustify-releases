@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rustify by S7L — Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#181818;--line:#2a2a2a;--ink:#f2f2f2;--dim:#a7a7a7;--g:#1ed760}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1060px;margin:auto;padding:0 18px 60px}
+header{background:linear-gradient(160deg,#1f5c36,#0b0b0b 65%);padding:48px 18px 36px}
+header div{max-width:1060px;margin:auto}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;margin:0 0 10px;font-weight:800}
+h1 small{font-size:.4em;color:var(--g);letter-spacing:.04em;margin-left:8px}
+h2{font-size:26px;margin:48px 0 12px}
+p{max-width:68ch}
+.lead{color:#d6d6d6;font-size:19px;margin:0 0 24px;max-width:56ch}
+.btn{display:inline-block;background:var(--g);color:#000;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;margin:0 10px 10px 0}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid #555}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-weight:600}
+nav a:hover,nav a:focus-visible{border-color:var(--g);color:var(--g);outline:none}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:minmax(240px,auto) auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#121212}
+.side{background:#000;padding:14px;display:flex;flex-direction:column;gap:8px}
+.mid{padding:16px;background:linear-gradient(#1f3b2a,#121212 70%)}
+.bar{grid-column:1/-1;background:#000;border-top:1px solid #222;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--g);color:#000;font-weight:800;font-size:13px;flex:none}
+.it{display:flex;gap:8px;align-items:center;font-size:14px}
+.sig{margin-top:auto;font-size:12px;color:#9a9a9a}
+.tile{display:inline-block;width:70px;height:70px;border-radius:6px;background:#2b2b2b;margin:4px}
+@media(max-width:640px){.app{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap}.sig{margin:0}}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:16px}
+.legend div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:10px}
+.steps{list-style:none;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 56px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--g);color:#000;font-weight:800;display:grid;place-items:center}
+code{background:#222;border:1px solid var(--line);border-radius:5px;padding:2px 7px;overflow-wrap:anywhere}
+.copy{background:var(--g);color:#000;border:0;border-radius:999px;padding:6px 14px;font:600 14px Figtree,sans-serif;cursor:pointer;margin-left:6px;min-height:34px}
+.note{border-left:4px solid var(--g);background:var(--panel);padding:12px 14px;border-radius:0 10px 10px 0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+a{color:var(--g)}
+footer{color:var(--dim);text-align:center;padding:30px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Rustify<small>by S7L</small></h1>
+<p class="lead">Un lecteur Spotify léger pour Windows, avec ton vrai compte. Paroles, statut Discord, fond d'écran, minuteur, et des mises à jour automatiques.</p>
+<a class="btn" href="https://github.com/reelS7L/rustify-releases/releases/latest">Télécharger pour Windows</a>
+<a class="btn alt" href="#installer">Comment installer</a>
+</div></header>
+<main>
+<nav><a href="#avant">Avant de commencer</a><a href="#installer">Installer</a><a href="#app">Où est quoi</a><a href="#maj">Mises à jour</a><a href="#discord">Discord</a><a href="#aide">Aide</a></nav>
+
+<h2 id="avant">Avant de commencer</h2>
+<ol class="steps">
+<li>Un PC sous <b>Windows 10 ou 11</b>.</li>
+<li>Un compte <b>Spotify Premium</b>. Sans Premium, tu peux parcourir et liker des titres, mais pas écouter de musique : c'est une règle de Spotify.</li>
+<li>Envoie ton <b>adresse e-mail Spotify</b> à S7L. Il doit t'ajouter à l'app, sinon Spotify refuse la connexion.</li>
+</ol>
+
+<h2 id="installer">Installer</h2>
+<ol class="steps">
+<li>Télécharge <code>Rustify_…_x64-setup.exe</code> sur la <a href="https://github.com/reelS7L/rustify-releases/releases/latest">page de la dernière version</a>, dans la partie « Assets ».</li>
+<li>Lance le fichier. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</li>
+<li>Au premier lancement, colle ce Client ID : <code id="cid">a58c66fd6fcb4a609e85ea2c6793bef5</code><button class="copy" type="button" id="copy">Copier</button></li>
+<li>Clique sur <b>Se connecter avec Spotify</b> et accepte dans le navigateur. Reviens dans Rustify : ta bibliothèque s'affiche.</li>
+<li>Pour écouter : clique sur l'icône <b>Appareils</b> en bas à droite, puis <b>Lire ici</b>. Tu peux aussi choisir ton téléphone ou une enceinte.</li>
+</ol>
+
+<h2 id="app">Où est quoi</h2>
+<div class="app" aria-label="Schéma de l'interface Rustify">
+  <div class="side">
+    <div class="it"><span class="pin">1</span>Accueil · Recherche · Bibliothèque</div>
+    <div class="it"><span class="pin">2</span>Playlists épinglées</div>
+    <div class="it"><span class="pin">3</span>Réglages</div>
+    <div class="sig">Rustify by S7L</div>
+  </div>
+  <div class="mid">
+    <div class="it"><span class="pin">4</span>Page en cours</div>
+    <div><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span></div>
+  </div>
+  <div class="bar">
+    <span class="pin">5</span>Titre<span class="pin">6</span>Lecture · barre de temps
+    <span class="pin">7</span>Paroles<span class="pin">8</span>Minuteur<span class="pin">9</span>File<span class="pin">10</span>Appareils<span class="pin">11</span>Volume
+  </div>
+</div>
+<div class="legend" id="legend"></div>
+<p class="note">Fermer la fenêtre ne coupe pas la musique : Rustify reste près de l'horloge Windows (clic droit pour Lecture, Suivant ou Quitter). Les touches multimédia du clavier marchent aussi.</p>
+
+<h2 id="maj">Mises à jour</h2>
+<p>Tu n'as rien à faire. À chaque ouverture, Rustify vérifie s'il existe une nouvelle version. Si oui, une bannière verte « Mise à jour … % » apparaît, puis l'app redémarre à jour. Tes réglages et ta connexion sont conservés.</p>
+<p class="note">Si tu installes une ancienne version, elle passe directement à la plus récente dès le premier lancement.</p>
+
+<h2 id="discord">Statut Discord</h2>
+<p>Rustify affiche « Écoute <b>Rustify</b> » sur ton profil Discord, avec le titre, l'artiste, la pochette et le temps écoulé. C'est activé par défaut. Pour que Discord n'affiche pas « Spotify » à la place :</p>
+<ol class="steps">
+<li>Dans Discord, ouvre <b>Paramètres → Connexions → Spotify</b>.</li>
+<li>Désactive <b>Afficher Spotify comme statut</b>.</li>
+<li>Garde l'app Discord ouverte sur ton PC.</li>
+</ol>
+
+<h2 id="aide">Aide</h2>
+<div id="faq"></div>
+</main>
+<footer>Rustify by S7L · Utilise l'API officielle de Spotify. Non affilié à Spotify.</footer>
+<script>
+{
+const legend=[["1","Navigation : accueil, recherche, bibliothèque, titres likés."],["2","Tes playlists épinglées."],["3","Réglages : fond d'écran, couleur, contenu explicite, page de démarrage, appareil par défaut, Discord."],["4","Albums, playlists, résultats de recherche, paroles."],["5","Titre en cours ; le cœur l'ajoute à tes titres likés."],["6","Lecture/pause, suivant, précédent, aléatoire, répétition, barre de temps."],["7","Micro : paroles synchronisées. Clique sur une ligne pour y aller."],["8","Lune : arrêt après 15, 30, 45 ou 60 min, ou à la fin du titre."],["9","File d'attente."],["10","Appareils : choisir où jouer la musique."],["11","Volume."]];
+document.getElementById('legend').innerHTML=legend.map(([n,t])=>`<div><span class="pin">${n}</span><span>${t}</span></div>`).join('');
+const faq=[["« Accès refusé » ou erreur à la connexion","S7L doit t'ajouter avec ton adresse e-mail Spotify. Envoie-la-lui, puis réessaie."],["Je n'entends rien","Clique sur Appareils (10) en bas à droite, puis « Lire ici ». Tu peux aussi ouvrir Spotify sur ton téléphone et le choisir dans la liste."],["« Premium requis »","La lecture demande un compte Spotify Premium. En gratuit, tu peux parcourir et liker, mais pas écouter."],["Windows bloque l'installation","Clique sur « Informations complémentaires » puis « Exécuter quand même ». L'app n'est simplement pas signée par Microsoft."],["Discord affiche encore Spotify","Discord → Paramètres → Connexions → Spotify → désactive « Afficher Spotify comme statut »."],["Pas de mise à jour","Vérifie ta connexion internet et relance Rustify. La vérification se fait à chaque ouverture."],["Désinstaller","Paramètres Windows → Applications → Rustify → Désinstaller."]];
+document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+document.getElementById('copy').addEventListener('click',e=>{navigator.clipboard.writeText(document.getElementById('cid').textContent).then(()=>{e.target.textContent='Copié'}).catch(()=>{})});
+}
+</script>
+</body>
+</html>
