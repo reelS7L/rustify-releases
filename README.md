@@ -14,8 +14,7 @@ Un lecteur Spotify léger pour Windows, avec ton vrai compte Spotify.
 
 1. Ouvre la [dernière version](https://github.com/reelS7L/rustify-releases/releases/latest) et télécharge `Rustify_x.y.z_x64-setup.exe`.
 2. Lance le fichier. Si Windows affiche « Windows a protégé votre ordinateur », clique sur **Informations complémentaires → Exécuter quand même**.
-3. Au premier lancement, colle ce Client ID : `a58c66fd6fcb4a609e85ea2c6793bef5`
-4. Clique sur **Se connecter avec Spotify** et accepte dans le navigateur.
+3. Clique sur **Se connecter avec Spotify** et accepte dans le navigateur.
 
 ## Mises à jour
 

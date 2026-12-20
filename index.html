@@ -66,7 +66,6 @@ footer{color:var(--dim);text-align:center;padding:30px;font-size:14px}
 <ol class="steps">
 <li>Télécharge <code>Rustify_…_x64-setup.exe</code> sur la <a href="https://github.com/reelS7L/rustify-releases/releases/latest">page de la dernière version</a>, dans la partie « Assets ».</li>
 <li>Lance le fichier. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</li>
-<li>Au premier lancement, colle ce Client ID : <code id="cid">a58c66fd6fcb4a609e85ea2c6793bef5</code><button class="copy" type="button" id="copy">Copier</button></li>
 <li>Clique sur <b>Se connecter avec Spotify</b> et accepte dans le navigateur. Reviens dans Rustify : ta bibliothèque s'affiche.</li>
 <li>Pour écouter : clique sur l'icône <b>Appareils</b> en bas à droite, puis <b>Lire ici</b>. Tu peux aussi choisir ton téléphone ou une enceinte.</li>
 </ol>
@@ -113,7 +112,6 @@ const legend=[["1","Navigation : accueil, recherche, bibliothèque, titres liké
 document.getElementById('legend').innerHTML=legend.map(([n,t])=>`<div><span class="pin">${n}</span><span>${t}</span></div>`).join('');
 const faq=[["« Accès refusé » ou erreur à la connexion","S7L doit t'ajouter avec ton adresse e-mail Spotify. Envoie-la-lui, puis réessaie."],["Je n'entends rien","Clique sur Appareils (10) en bas à droite, puis « Lire ici ». Tu peux aussi ouvrir Spotify sur ton téléphone et le choisir dans la liste."],["« Premium requis »","La lecture demande un compte Spotify Premium. En gratuit, tu peux parcourir et liker, mais pas écouter."],["Windows bloque l'installation","Clique sur « Informations complémentaires » puis « Exécuter quand même ». L'app n'est simplement pas signée par Microsoft."],["Discord affiche encore Spotify","Discord → Paramètres → Connexions → Spotify → désactive « Afficher Spotify comme statut »."],["Pas de mise à jour","Vérifie ta connexion internet et relance Rustify. La vérification se fait à chaque ouverture."],["Désinstaller","Paramètres Windows → Applications → Rustify → Désinstaller."]];
 document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-document.getElementById('copy').addEventListener('click',e=>{navigator.clipboard.writeText(document.getElementById('cid').textContent).then(()=>{e.target.textContent='Copié'}).catch(()=>{})});
 }
 </script>
 </body>
