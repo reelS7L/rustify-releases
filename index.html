@@ -90,6 +90,20 @@ footer{color:var(--dim);text-align:center;padding:30px;font-size:14px}
 <div class="legend" id="legend"></div>
 <p class="note">Fermer la fenêtre ne coupe pas la musique : Rustify reste près de l'horloge Windows (clic droit pour Lecture, Suivant ou Quitter). Les touches multimédia du clavier marchent aussi.</p>
 
+<h2 id="nouveau">Nouveautés 0.2</h2>
+<ul class="steps">
+<li><b>Ctrl+K</b> : la palette. Tape une page, une playlist, une commande ou un titre, puis Entrée. Tous les raccourcis se changent dans <b>Réglages → Raccourcis clavier</b>.</li>
+<li><b>Mélange sans répétition</b> : sur une playlist ou un album, le bouton aléatoire à côté de Lecture joue tous les titres une fois chacun, dans un ordre tiré au hasard.</li>
+<li><b>Menu « … » d'un titre</b> : note de 1 à 5 étoiles, ajout à une de tes playlists, « Ne plus jouer ce titre » ou « Ne plus jouer cet artiste » (sauté automatiquement ; à débloquer dans Réglages → Liste noire).</li>
+<li><b>Bibliothèque → Playlists</b> : Nouvelle, Intelligente (règles : artiste, date d'ajout, durée, note, jamais écoutée), Fusionner, Importer (CSV ou JSON).</li>
+<li><b>Sur tes playlists</b> : glisse un titre pour le déplacer ; boutons Modifier, Diviser, Supprimer, Retirer les doublons, export CSV/JSON.</li>
+<li><b>Statistiques</b> : temps d'écoute par jour ou par mois, comparaison avec le mois dernier, onglets Par titre, Historique et Classement (tes notes).</li>
+<li><b>Plus léger en arrière-plan</b> : fenêtre fermée ou réduite, Rustify arrête d'afficher, libère de la mémoire et passe en mode efficacité Windows. La musique continue.</li>
+</ul>
+
+<h2 id="ensemble">Écouter avec moi (Discord)</h2>
+<p>Dans <b>Réglages</b>, active « Bouton Écouter avec moi dans Discord ». Ton statut Discord affiche alors un bouton : tes amis cliquent dessus, Rustify s'ouvre chez eux et suit ce que tu écoutes, avec leur propre compte Premium. Le titre en cours est publié sur un canal public tant que l'option est active.</p>
+
 <h2 id="maj">Mises à jour</h2>
 <p>Tu n'as rien à faire. À chaque ouverture, Rustify vérifie s'il existe une nouvelle version. Si oui, une bannière verte « Mise à jour … % » apparaît, puis l'app redémarre à jour. Tes réglages et ta connexion sont conservés.</p>
 <p class="note">Si tu installes une ancienne version, elle passe directement à la plus récente dès le premier lancement.</p>
@@ -108,7 +122,7 @@ footer{color:var(--dim);text-align:center;padding:30px;font-size:14px}
 <footer>Rustify by S7L · Utilise l'API officielle de Spotify. Non affilié à Spotify.</footer>
 <script>
 {
-const legend=[["1","Navigation : accueil, recherche, bibliothèque, titres likés."],["2","Tes playlists épinglées."],["3","Réglages : fond d'écran, couleur, contenu explicite, page de démarrage, appareil par défaut, Discord."],["4","Albums, playlists, résultats de recherche, paroles."],["5","Titre en cours ; le cœur l'ajoute à tes titres likés."],["6","Lecture/pause, suivant, précédent, aléatoire, répétition, barre de temps."],["7","Micro : paroles synchronisées. Clique sur une ligne pour y aller."],["8","Lune : arrêt après 15, 30, 45 ou 60 min, ou à la fin du titre."],["9","File d'attente."],["10","Appareils : choisir où jouer la musique."],["11","Volume."]];
+const legend=[["1","Navigation : accueil, recherche, bibliothèque, titres likés."],["2","Tes playlists épinglées."],["3","Réglages : fond d'écran, couleur, contenu explicite, podcasts, page de démarrage, appareil par défaut, Discord, raccourcis, liste noire."],["4","Albums, playlists, résultats de recherche, paroles."],["5","Titre en cours ; le cœur l'ajoute à tes titres likés."],["6","Lecture/pause, suivant, précédent, aléatoire, répétition, barre de temps."],["7","Micro : paroles synchronisées. Clique sur une ligne pour y aller."],["8","Lune : arrêt après 15, 30, 45 ou 60 min, ou à la fin du titre."],["9","File d'attente."],["10","Appareils : choisir où jouer la musique."],["11","Volume."]];
 document.getElementById('legend').innerHTML=legend.map(([n,t])=>`<div><span class="pin">${n}</span><span>${t}</span></div>`).join('');
 const faq=[["« Accès refusé » ou erreur à la connexion","S7L doit t'ajouter avec ton adresse e-mail Spotify. Envoie-la-lui, puis réessaie."],["Je n'entends rien","Clique sur Appareils (10) en bas à droite, puis « Lire ici ». Tu peux aussi ouvrir Spotify sur ton téléphone et le choisir dans la liste."],["« Premium requis »","La lecture demande un compte Spotify Premium. En gratuit, tu peux parcourir et liker, mais pas écouter."],["Windows bloque l'installation","Clique sur « Informations complémentaires » puis « Exécuter quand même ». L'app n'est simplement pas signée par Microsoft."],["Discord affiche encore Spotify","Discord → Paramètres → Connexions → Spotify → désactive « Afficher Spotify comme statut »."],["Pas de mise à jour","Vérifie ta connexion internet et relance Rustify. La vérification se fait à chaque ouverture."],["Désinstaller","Paramètres Windows → Applications → Rustify → Désinstaller."]];
 document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
